@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" href="https://img.icons8.com/color/96/000000/lotus.png">
     <style>
         * {
             margin: 0;
@@ -174,6 +175,7 @@
             transition: all 0.3s ease;
             border: 2px solid var(--primary);
             font-size: 1.1rem;
+            cursor: pointer;
         }
         
         .btn:hover {
@@ -277,6 +279,175 @@
             margin-top: 10px;
         }
         
+        /* Blog Section */
+        .blog-section {
+            background-color: var(--accent);
+        }
+        
+        .blog-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .blog-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .blog-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .blog-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .blog-content {
+            padding: 25px;
+        }
+        
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .blog-content h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .blog-excerpt {
+            color: #555;
+            margin-bottom: 20px;
+        }
+        
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .read-more i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Audio Player Styles */
+        .audio-player {
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .audio-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        audio {
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        /* Video Container */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        /* Blog Post Page */
+        .blog-post {
+            max-width: 800px;
+            margin: 100px auto 60px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .post-header {
+            padding: 40px 40px 20px;
+        }
+        
+        .post-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        
+        .post-content {
+            padding: 0 40px 40px;
+        }
+        
+        .post-content h2 {
+            text-align: left;
+            margin: 30px 0 20px;
+        }
+        
+        .post-content h2:after {
+            left: 0;
+            transform: none;
+        }
+        
+        .back-to-blog {
+            display: inline-block;
+            margin-top: 30px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
         /* Testimonials */
         .testimonials {
             background-color: var(--accent);
@@ -360,7 +531,7 @@
             font-size: 1.2rem;
         }
         
-        form input, form textarea {
+        form input, form textarea, form select {
             width: 100%;
             padding: 15px;
             margin-bottom: 20px;
@@ -467,6 +638,29 @@
             font-size: 0.9rem;
         }
         
+        /* Admin Blog Editor (Simple) */
+        .admin-panel {
+            max-width: 800px;
+            margin: 100px auto 60px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .admin-panel h2 {
+            text-align: left;
+        }
+        
+        .admin-panel h2:after {
+            left: 0;
+            transform: none;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
         /* Responsive Styles */
         @media (max-width: 992px) {
             h1 {
@@ -483,6 +677,10 @@
             
             .contact-container {
                 flex-direction: column;
+            }
+            
+            .blog-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             }
         }
         
@@ -535,6 +733,14 @@
                 flex-direction: column;
                 align-items: center;
             }
+            
+            .blog-post, .admin-panel {
+                margin: 100px 20px 60px;
+            }
+            
+            .post-header, .post-content {
+                padding: 25px;
+            }
         }
         
         @media (max-width: 576px) {
@@ -548,6 +754,10 @@
             
             section {
                 padding: 60px 0;
+            }
+            
+            .blog-container {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -565,8 +775,10 @@
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About</a></li>
                     <li><a href="#services">Services</a></li>
+                    <li><a href="#blog">Blog</a></li>
                     <li><a href="#testimonials">Testimonials</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" id="adminLink">Admin</a></li>
                 </ul>
             </nav>
         </div>
@@ -580,7 +792,7 @@
                 <p>Experience the transformative power of Reiki energy healing to restore balance, reduce stress, and promote holistic wellness in a serene and nurturing environment.</p>
                 <div class="btn-container">
                     <a href="#contact" class="btn">Book a Session</a>
-                    <a href="#services" class="btn btn-secondary">Explore Services</a>
+                    <a href="#blog" class="btn btn-secondary">Read Our Blog</a>
                 </div>
             </div>
         </div>
@@ -595,8 +807,7 @@
                     <h3>Welcome to Serene Reiki</h3>
                     <p>Reiki is a Japanese energy healing technique that promotes relaxation, reduces stress, and supports the body's natural healing abilities. Through gentle touch or hovering hands, Reiki practitioners channel universal life force energy to help balance your mind, body, and spirit.</p>
                     <p>As a certified Reiki Master with over 10 years of experience, I provide personalized healing sessions tailored to your unique needs. My approach combines traditional Reiki methods with intuitive guidance to create a deeply restorative experience.</p>
-                    <p>Whether you're seeking relief from physical discomfort, emotional healing, or spiritual growth, Reiki offers a gentle yet powerful pathway to wellness and inner peace.</p>
-                    <a href="#contact" class="btn" style="margin-top: 20px;">Learn More About My Approach</a>
+                    <a href="#blog" class="btn" style="margin-top: 20px;">Learn More in Our Blog</a>
                 </div>
                 <div class="about-image">
                     <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Reiki healing session">
@@ -648,6 +859,42 @@
             </div>
         </div>
     </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog-section">
+        <div class="container">
+            <h2 class="section-title">Reiki Blog & Resources</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px;">Explore articles, guided meditations, and healing resources to support your wellness journey.</p>
+            
+            <div class="blog-container" id="blogContainer">
+                <!-- Blog posts will be dynamically added here -->
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="#blog" class="btn" id="viewAllPosts">View All Posts</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Post Template (Hidden) -->
+    <div id="blogPostTemplate" class="hidden">
+        <div class="blog-post" id="blogPostPage">
+            <div class="post-header">
+                <img class="post-image" id="postImage" src="" alt="">
+                <div class="blog-meta">
+                    <span id="postDate"></span>
+                    <span id="postCategory"></span>
+                </div>
+                <h1 id="postTitle"></h1>
+            </div>
+            <div class="post-content" id="postContent">
+                <!-- Post content will be inserted here -->
+            </div>
+            <div class="post-content">
+                <a href="#blog" class="back-to-blog"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+            </div>
+        </div>
+    </div>
 
     <!-- Testimonials Section -->
     <section id="testimonials" class="testimonials">
@@ -730,7 +977,7 @@
                         <input type="text" placeholder="Your Name" required>
                         <input type="email" placeholder="Your Email" required>
                         <input type="tel" placeholder="Your Phone">
-                        <select style="width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; border-radius: 5px; font-family: 'Montserrat', sans-serif;">
+                        <select required>
                             <option value="" disabled selected>Select Service</option>
                             <option value="traditional">Traditional Reiki Session</option>
                             <option value="distance">Distance Reiki Healing</option>
@@ -765,7 +1012,7 @@
                         <li><a href="#home">Home</a></li>
                         <li><a href="#about">About Reiki</a></li>
                         <li><a href="#services">Services</a></li>
-                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#blog">Blog</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
@@ -776,8 +1023,8 @@
                         <li><a href="#services">Traditional Reiki</a></li>
                         <li><a href="#services">Distance Healing</a></li>
                         <li><a href="#services">Stress Relief</a></li>
-                        <li><a href="#contact">Reiki Workshops</a></li>
-                        <li><a href="#contact">Gift Certificates</a></li>
+                        <li><a href="#blog">Guided Meditations</a></li>
+                        <li><a href="#blog">Healing Resources</a></li>
                     </ul>
                 </div>
             </div>
@@ -788,7 +1035,133 @@
         </div>
     </footer>
 
+    <!-- Simple Admin Panel (Hidden by default) -->
+    <div id="adminPanel" class="admin-panel hidden">
+        <h2>Blog Admin Panel</h2>
+        <p>Add new blog posts, videos, and audio content here.</p>
+        
+        <form id="blogPostForm">
+            <input type="text" id="postTitleInput" placeholder="Post Title" required>
+            <textarea id="postContentInput" placeholder="Post Content (HTML supported)" rows="10" required></textarea>
+            <input type="text" id="postImageInput" placeholder="Image URL">
+            <input type="text" id="postCategoryInput" placeholder="Category (e.g., Meditation, Healing, Tips)">
+            
+            <div style="margin: 20px 0;">
+                <h3>Add Audio</h3>
+                <input type="text" id="audioTitleInput" placeholder="Audio Title">
+                <input type="text" id="audioUrlInput" placeholder="Audio File URL (.mp3)">
+                <p><small>Upload audio to services like SoundCloud, then paste the direct link here</small></p>
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <h3>Add Video</h3>
+                <input type="text" id="videoUrlInput" placeholder="YouTube or Vimeo Embed URL">
+                <p><small>Paste embed URL from YouTube (share → embed)</small></p>
+            </div>
+            
+            <button type="submit" class="btn">Publish Post</button>
+            <button type="button" id="closeAdminPanel" class="btn btn-secondary">Close Admin</button>
+        </form>
+    </div>
+
     <script>
+        // Sample blog data
+        const blogPosts = [
+            {
+                id: 1,
+                title: "5 Ways Reiki Can Reduce Stress and Anxiety",
+                excerpt: "Discover how Reiki energy healing can help calm your nervous system and bring peace to your daily life.",
+                image: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "March 15, 2023",
+                category: "Healing Tips",
+                content: `
+                    <p>Stress and anxiety have become common challenges in our fast-paced world. Reiki offers a gentle yet powerful approach to finding balance and calm.</p>
+                    
+                    <h2>1. Balancing Your Energy Centers</h2>
+                    <p>Reiki works directly with your body's energy centers (chakras) to release blockages that may be contributing to stress. When energy flows freely, your body's natural relaxation response is activated.</p>
+                    
+                    <h2>2. Promoting Deep Relaxation</h2>
+                    <p>During a Reiki session, most people enter a state of deep relaxation similar to meditation. This state allows your body to repair itself and your mind to find clarity.</p>
+                    
+                    <div class="audio-player">
+                        <div class="audio-title">Guided Meditation for Stress Relief</div>
+                        <audio controls>
+                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p><small>Listen to this 10-minute guided meditation to reduce stress</small></p>
+                    </div>
+                    
+                    <h2>3. Releasing Emotional Blockages</h2>
+                    <p>Stress often stems from unresolved emotions. Reiki can help release these emotional blockages stored in your energy field, creating space for peace and positivity.</p>
+                    
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/8S2QKdC8T_Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    
+                    <p>Regular Reiki sessions can be a powerful tool in your stress management toolkit. Combined with healthy lifestyle choices, Reiki can help you maintain emotional balance even during challenging times.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "Understanding the 7 Chakras: A Beginner's Guide",
+                excerpt: "Learn about the energy centers in your body and how Reiki can help balance them for optimal wellness.",
+                image: "https://images.unsplash.com/photo-1593811167562-9cef47bf5a07?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "February 28, 2023",
+                category: "Energy Healing",
+                content: `
+                    <p>The chakra system is an ancient energy map that can help us understand our physical, emotional, and spiritual well-being.</p>
+                    
+                    <h2>The Seven Main Chakras</h2>
+                    <p>Each chakra corresponds to specific organs, emotions, and aspects of consciousness. When balanced, they work together to create harmony in your life.</p>
+                    
+                    <div class="audio-player">
+                        <div class="audio-title">Chakra Balancing Meditation</div>
+                        <audio controls>
+                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    
+                    <h2>How Reiki Balances Chakras</h2>
+                    <p>Reiki practitioners channel universal life force energy to clear blockages and restore balance to your chakras. This can lead to improved health, emotional stability, and spiritual growth.</p>
+                    
+                    <p>Regular chakra balancing through Reiki can help you feel more grounded, emotionally balanced, and connected to your higher purpose.</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Morning Meditation Routine for Positive Energy",
+                excerpt: "Start your day with these simple meditation techniques to attract positive energy and set intentions.",
+                image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                date: "February 10, 2023",
+                category: "Meditation",
+                content: `
+                    <p>How you start your morning sets the tone for your entire day. Establishing a meditation practice can help you cultivate positive energy from the moment you wake up.</p>
+                    
+                    <h2>Simple 5-Minute Morning Meditation</h2>
+                    <p>Even if you're short on time, these five minutes can transform your day:</p>
+                    
+                    <div class="audio-player">
+                        <div class="audio-title">Morning Energy Meditation</div>
+                        <audio controls>
+                            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    
+                    <h2>Setting Daily Intentions</h2>
+                    <p>After meditating, take a moment to set an intention for your day. This could be as simple as "I choose peace" or "I am open to joy."</p>
+                    
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/ZToicYcHIOU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    
+                    <p>Consistency is key. Try to practice your morning meditation at the same time each day to establish a powerful routine that supports your energy throughout the day.</p>
+                `
+            }
+        ];
+
         // Mobile menu toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
@@ -832,6 +1205,197 @@
                     });
                 }
             });
+        });
+        
+        // Display blog posts
+        const blogContainer = document.getElementById('blogContainer');
+        
+        function displayBlogPosts() {
+            blogContainer.innerHTML = '';
+            
+            blogPosts.forEach(post => {
+                const blogCard = document.createElement('div');
+                blogCard.className = 'blog-card';
+                blogCard.innerHTML = `
+                    <div class="blog-image">
+                        <img src="${post.image}" alt="${post.title}">
+                        <span class="blog-category">${post.category}</span>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> ${post.date}</span>
+                            <span><i class="far fa-folder"></i> ${post.category}</span>
+                        </div>
+                        <h3>${post.title}</h3>
+                        <p class="blog-excerpt">${post.excerpt}</p>
+                        <a href="#" class="read-more" data-post-id="${post.id}">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                `;
+                
+                blogContainer.appendChild(blogCard);
+            });
+            
+            // Add event listeners to "Read More" links
+            document.querySelectorAll('.read-more').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const postId = parseInt(this.getAttribute('data-post-id'));
+                    showBlogPost(postId);
+                });
+            });
+        }
+        
+        // Show individual blog post
+        function showBlogPost(postId) {
+            const post = blogPosts.find(p => p.id === postId);
+            if (!post) return;
+            
+            // Hide all sections
+            document.querySelectorAll('section, footer').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // Show blog post template
+            const template = document.getElementById('blogPostTemplate');
+            const postClone = template.cloneNode(true);
+            postClone.id = '';
+            postClone.classList.remove('hidden');
+            
+            // Fill post data
+            postClone.querySelector('#postImage').src = post.image;
+            postClone.querySelector('#postDate').innerHTML = `<i class="far fa-calendar"></i> ${post.date}`;
+            postClone.querySelector('#postCategory').innerHTML = `<i class="far fa-folder"></i> ${post.category}`;
+            postClone.querySelector('#postTitle').textContent = post.title;
+            postClone.querySelector('#postContent').innerHTML = post.content;
+            
+            // Add back to blog functionality
+            postClone.querySelector('.back-to-blog').addEventListener('click', function(e) {
+                e.preventDefault();
+                hideBlogPost();
+            });
+            
+            // Add to page
+            document.body.appendChild(postClone);
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Hide blog post and show main content
+        function hideBlogPost() {
+            // Remove blog post
+            const blogPost = document.getElementById('blogPostPage');
+            if (blogPost) {
+                blogPost.remove();
+            }
+            
+            // Show all sections again
+            document.querySelectorAll('section, footer').forEach(el => {
+                el.style.display = 'block';
+            });
+            
+            // Scroll to blog section
+            document.getElementById('blog').scrollIntoView({behavior: 'smooth'});
+        }
+        
+        // Admin panel functionality
+        const adminLink = document.getElementById('adminLink');
+        const adminPanel = document.getElementById('adminPanel');
+        const closeAdminPanel = document.getElementById('closeAdminPanel');
+        
+        adminLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Hide all sections
+            document.querySelectorAll('section, footer').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // Show admin panel
+            adminPanel.classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+        
+        closeAdminPanel.addEventListener('click', function() {
+            // Hide admin panel
+            adminPanel.classList.add('hidden');
+            
+            // Show all sections again
+            document.querySelectorAll('section, footer').forEach(el => {
+                el.style.display = 'block';
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+        
+        // Blog post form submission
+        const blogPostForm = document.getElementById('blogPostForm');
+        blogPostForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('postTitleInput').value;
+            const content = document.getElementById('postContentInput').value;
+            const image = document.getElementById('postImageInput').value || 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';
+            const category = document.getElementById('postCategoryInput').value || 'General';
+            const audioTitle = document.getElementById('audioTitleInput').value;
+            const audioUrl = document.getElementById('audioUrlInput').value;
+            const videoUrl = document.getElementById('videoUrlInput').value;
+            
+            // Create new post object
+            const newPost = {
+                id: blogPosts.length + 1,
+                title: title,
+                excerpt: content.substring(0, 100) + '...',
+                image: image,
+                date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                category: category,
+                content: content
+            };
+            
+            // Add audio if provided
+            if (audioUrl) {
+                newPost.content += `
+                    <div class="audio-player">
+                        <div class="audio-title">${audioTitle || 'Healing Audio'}</div>
+                        <audio controls>
+                            <source src="${audioUrl}" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                `;
+            }
+            
+            // Add video if provided
+            if (videoUrl) {
+                newPost.content += `
+                    <div class="video-container">
+                        <iframe src="${videoUrl}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                `;
+            }
+            
+            // Add to blog posts array
+            blogPosts.unshift(newPost);
+            
+            // Reset form
+            blogPostForm.reset();
+            
+            // Update blog display
+            displayBlogPosts();
+            
+            // Show success message
+            alert('Blog post published successfully!');
+            
+            // Close admin panel
+            closeAdminPanel.click();
+        });
+        
+        // Initialize blog on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            displayBlogPosts();
         });
     </script>
 </body>
